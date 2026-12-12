@@ -1,0 +1,10 @@
+{
+  "task_type": "binclass",
+  "n_classes": 2,
+  "n_num_features": 21,
+  "n_cat_features": 0,
+  "train_size": 49484,
+  "val_size": 10604,
+  "test_size": 10604,
+  "cleaning": "Non-finite features replaced by training medians"
+}
