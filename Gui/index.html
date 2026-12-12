@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CDC Classifier</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <main class="app">
+
+    <header>
+      <h1>CDC Classifier</h1>
+    </header>
+
+    <section class="toolbar" id="toolbar">
+
+      <div class="control">
+        <label>Models</label>
+        <button id="load-models">Load models</button>
+      </div>
+
+      <div class="control">
+        <label>Model</label>
+        <select id="model" disabled>
+          <option>Select a model</option>
+        </select>
+      </div>
+
+
+
+
+      <div class="control">
+        <label>Seed</label>
+        <select id="seed" disabled>
+          <option>—</option>
+        </select>
+      </div>
+
+    </section>
+
+    <form class="groups" id="features">
+
+      <section class="group">
+
+        <h2>User Information</h2>
+
+        <div class="field">
+
+          <label class="field-name" for="Age">Age group</label>
+
+          <select id="Age" name="Age">
+            <option value="1">18–24</option>
+            <option value="2">25–29</option>
+            <option value="3">30–34</option>
+            <option value="4">35–39</option>
+            <option value="5">40–44</option>
+            <option value="6" selected>45–49</option>
+            <option value="7">50–54</option>
+            <option value="8">55–59</option>
+            <option value="9">60–64</option>
+            <option value="10">65–69</option>
+            <option value="11">70–74</option>
+            <option value="12">75–79</option>
+            <option value="13">80+</option>
+          </select>
+
+        </div>
+
+
+        <div class="field">
+          <label class="field-name" for="Sex">Gender</label>
+
+          <select id="Sex" name="Sex">
+            <option value="0" selected>Female</option>
+            <option value="1">Male</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <label class="field-name" for="BMI">Body mass index</label>
+          <input id="BMI" name="BMI" type="number" min="12" max="98" value="27">
+        </div>
+
+
+        <div class="field">
+          <label class="field-name" for="GenHlth">General health</label>
+          <select id="GenHlth" name="GenHlth">
+            <option value="1">Excellent</option>
+            <option value="2">Very good</option>
+            <option value="3" selected>Good</option>
+            <option value="4">Fair</option>
+            <option value="5">Poor</option>
+          </select>
+        </div>
+
+
+        <div class="field">
+          <label class="field-name" for="MentHlth">Poor mental health days / 30</label>
+          <input  id="MentHlth" name="MentHlth" type="number" min="0" max="30" value="0">
+        </div>
+
+        <div class="field">
+          <label class="field-name" for="PhysHlth">Poor physical health days / 30</label><input
+            id="PhysHlth" name="PhysHlth" type="number" min="0" max="30" value="0">
+        </div>
+
+        <div class="field">
+          <span class="field-name">Difficulty walking</span>
+          <div class="button-group">
+            <input type="hidden" name="DiffWalk" value="0">
+            <button type="button" value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1" aria-pressed="false">Yes</button>
+          </div>
+        </div>
+
+
+      </section>
+
+
+      <section class="group">
+        <h2>Medical history</h2>
+
+        <div class="field">
+          <span class="field-name">High blood pressure</span>
+          <div class="button-group">
+            <input type="hidden" name="HighBP" value="0">
+            <button type="button" value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1" aria-pressed="false">Yes</button>
+          </div>
+        </div>
+
+
+        <div class="field">
+          <span class="field-name">High cholesterol</span>
+          <div class="button-group">
+            <input type="hidden" name="HighChol" value="0">
+            <button type="button" value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1" aria-pressed="false">Yes</button>
+          </div>
+        </div>
+
+
+        <div class="field">
+          <span class="field-name">Cholesterol check (5 yr)</span>
+          <div class="button-group">
+            <input type="hidden" name="CholCheck" value="1">
+            <button type="button" value="0" aria-pressed="false">No</button>
+            <button type="button" value="1" class="selected" aria-pressed="true">Yes</button>
+          </div>
+        </div>
+
+
+        <div class="field">
+          <span class="field-name">History of stroke</span>
+          <div class="button-group">
+            <input type="hidden" name="Stroke" value="0">
+            <button type="button" value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1" aria-pressed="false">Yes</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-name">Heart disease / attack</span>
+          <div class="button-group">
+            <input type="hidden" name="HeartDiseaseorAttack" value="0">
+            <button type="button"value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1" aria-pressed="false">Yes</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-name">Healthcare coverage</span>
+          <div class="button-group">
+            <input type="hidden" name="AnyHealthcare" value="1">
+            <button type="button" value="0"  aria-pressed="false">No</button>
+            <button type="button" value="1" class="selected" aria-pressed="true">Yes</button>
+          </div>
+        </div>
+        
+        <div class="field">
+          <span class="field-name">Could not see doctor due to cost</span>
+          <div class="button-group">
+            <input type="hidden" name="NoDocbcCost" value="0">
+            <button type="button" value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1" aria-pressed="false">Yes</button>
+          </div>
+        </div>
+      
+      </section>
+
+
+      <section class="group">
+        <h2>Lifestyle background</h2>
+        <div class="field">
+          <span class="field-name">Smoked 100+ cigarettes</span>
+          <div class="button-group">
+            <input type="hidden" name="Smoker" value="0">
+            <button type="button" value="0"
+              class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1"
+              aria-pressed="false">Yes</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-name">Physical activity</span>
+          <div class="button-group">
+            <input type="hidden" name="PhysActivity" value="1">
+            <button type="button" value="0"
+              aria-pressed="false">No</button>
+            <button type="button" value="1" class="selected"
+              aria-pressed="true">Yes</button>
+          </div>
+        </div>
+        
+        <div class="field">
+          <span class="field-name">Fruit daily</span>
+          <div class="button-group">
+            <input type="hidden" name="Fruits" value="1">
+            <button type="button" value="0"
+              aria-pressed="false">No</button>
+            <button type="button" value="1" class="selected"
+              aria-pressed="true">Yes</button>
+          </div>
+        </div>
+        
+        <div class="field"><span class="field-name">Vegetables daily</span>
+          <div class="button-group">
+            <input type="hidden" name="Veggies" value="1">
+            <button type="button" value="0"
+              aria-pressed="false">No</button>
+            <button type="button" value="1" class="selected"
+              aria-pressed="true">Yes</button>
+          </div>
+        </div>
+        
+        <div class="field">
+          <span class="field-name">Heavy alcohol use</span>
+          <div class="button-group">
+            <input type="hidden" name="HvyAlcoholConsump" value="0">
+            <button type="button"
+              value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1"
+              aria-pressed="false">Yes</button>
+            </div>
+        </div>
+        
+        <div class="field">
+          <label class="field-name" for="Education">Education</label>
+          <select id="Education" name="Education">
+            <option value="1">Never / kindergarten</option>
+            <option value="2">Grades 1–8</option>
+            <option value="3">Grades 9–11</option>
+            <option value="4">High school graduate</option>
+            <option value="5" selected>Some college</option>
+            <option value="6">College graduate</option>
+          </select>
+        </div>
+
+
+        <div class="field">
+          <label class="field-name" for="Income">Household income (USD)</label>
+          <select id="Income" name="Income">
+            <option value="1">Under 10k</option>
+            <option value="2">10k–14,999</option>
+            <option value="3">15k–19,999</option>
+            <option value="4">20k–24,999</option>
+            <option value="5">25k–34,999</option>
+            <option value="6" selected>35k–49,999</option>
+            <option value="7">50k–74,999</option>
+            <option value="8">75k or more</option>
+          </select>
+        </div>
+
+      </section>
+
+    </form>
+
+    <section class="results">
+
+      <div class="stat">
+        <span>Predicted class</span>
+        <strong id="result-label">—</strong>
+      </div>
+
+      <div class="stat">
+        <span>Probability</span>
+        <strong id="result-probability">—</strong>
+      </div>
+
+      <div class="actions">
+        <button id="reset" type="button">Reset</button>
+        <button class="primary" id="predict" type="button" disabled>Run prediction</button>
+      </div>
+      
+    </section>
+
+    <p id="status" role="status">Ready</p>
+
+  </main>
+</body>
+<script src="script.js"></script>
+
+</html>
