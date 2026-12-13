@@ -132,7 +132,7 @@ def prepare_features(values, preprocessor):
     return features
 
 
-def predict_features(model_id, seed, values):
+def predict(model_id, seed, values):
     path = MODEL_ROOT / model_id / f"seed_{seed}"
     if not model_files_exist(path):
         raise FileNotFoundError(f"Model files are missing: {path}")
@@ -150,6 +150,15 @@ def predict_features(model_id, seed, values):
 
     features = prepare_features(values, model_cache["preprocessor"])
     prediction = model_cache["model"].serve(tf.convert_to_tensor(features)).numpy() 
+
+    if tf.config.list_physical_devices("GPU"):
+        mem = tf.config.experimental.get_memory_info("GPU:0")
+        print(
+            f"{model_id} | seed={seed} | "
+            f"current={mem['current'] / 1024**2:.2f} MiB | "
+            f"peak={mem['peak'] / 1024**2:.2f} MiB",
+            flush=True,
+        )
 
     if prediction.size != 1 or not np.isfinite(prediction).all():
         raise ValueError("The model did not return a valid prediction")

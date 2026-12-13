@@ -5,7 +5,7 @@ from fastapi import FastAPI, HTTPException
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from core import get_available_models, predict_features
+from core import get_available_models, predict
 
 ROOT = Path(__file__).resolve().parent
 app = FastAPI(title="CDC Classifier API")
@@ -30,7 +30,7 @@ def models():
 @app.post("/api/predict")
 def predict(data: PredictionRequest):
     try:
-        result = predict_features(data.model, data.seed, data.values)
+        result = predict(data.model, data.seed, data.values)
         return {"result": result, "status": "Inference completed"}
     except (ValueError, RuntimeError, FileNotFoundError) as error:
         raise HTTPException(status_code=400, detail=str(error)) from error
