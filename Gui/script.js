@@ -28,11 +28,6 @@ async function request(url, body) {
   return data;
 }
 
-
-function updatePredictionButton() {
-  predictButton.disabled = !modelSelect.value || !seedSelect.value;
-}
-
 function updateSeeds(preferredSeed) {
   const model = models.find((model) => model.id === modelSelect.value);
   seedSelect.replaceChildren();
@@ -52,7 +47,7 @@ function updateSeeds(preferredSeed) {
     seedSelect.value = preferredSeed;
   }
 
-  updatePredictionButton();
+  predictButton.disabled = !modelSelect.value || !seedSelect.value;
 }
 
 async function loadModels() {
@@ -81,6 +76,7 @@ async function loadModels() {
     updateStatus(data.status || "Models loaded");
   } catch (error) {
     updateStatus(error.message);
+    alert("Failed to load models: " + error.message);
   }
 
 }
@@ -110,9 +106,10 @@ async function predict() {
     updateStatus(result.status || "Inference completed");
   } catch (error) {
     updateStatus(error.message);
+    alert("Prediction failed: " + error.message);
   }
 
-  updatePredictionButton();
+  predictButton.disabled = !modelSelect.value || !seedSelect.value;
 }
 
 function updateBinaryButtons(group) {
