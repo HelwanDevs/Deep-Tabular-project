@@ -1,0 +1,6 @@
+{
+  "task_type": "binclass",
+  "n_classes": 2,
+  "n_num_features": 21,
+  "n_cat_features": 0
+}
