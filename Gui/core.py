@@ -141,7 +141,7 @@ def prepare_features(values, preprocessor):
             raise ValueError(f"Enter a valid number for {field['label']}") from None
 
         if not math.isfinite(value) or not value.is_integer():
-            raise ValueError(f"Enter a whole number for {field['label']}")
+            raise ValueError(f"Enter ش number for {field['label']}")
 
         if "values" in field:
             valid = value in field["values"]
@@ -157,11 +157,11 @@ def prepare_features(values, preprocessor):
     normalizer = preprocessor["normalizer"]
 
     if getattr(normalizer, "n_features_in_", None) != len(FEATURE_ORDER):
-        raise ValueError("The saved preprocessor has the wrong number of features")
+        raise ValueError("The saved preprocessor has wrong features numbers")
 
     features = normalizer.transform(features).astype("float32")
     if features.shape != (1, len(FEATURE_ORDER)) or not np.isfinite(features).all():
-        raise ValueError("Could not prepare the feature values")
+        raise ValueError("Could not prepare feature values")
 
     return features
 
