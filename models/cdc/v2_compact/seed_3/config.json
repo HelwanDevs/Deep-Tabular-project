@@ -1,0 +1,41 @@
+{
+  "dataset_name": "cdc",
+  "config_name": "v2_compact",
+  "seed": 3,
+  "targets": {
+    "val": 0.7546208977744248,
+    "test": 0.7533006412674462,
+    "test_auc": 0.8307344110910369
+  },
+  "reference_test_used_for_selection": true,
+  "model_config": {
+    "n_layers": 2,
+    "d_token": 64,
+    "n_heads": 4,
+    "d_ffn_factor": 1.0,
+    "attention_dropout": 0.2,
+    "ffn_dropout": 0.2,
+    "residual_dropout": 0.0,
+    "prenormalization": true,
+    "activation": "reglu",
+    "initialization": "kaiming"
+  },
+  "training_config": {
+    "batch_size": 128,
+    "eval_batch_size": 2048,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "patience": 12
+  },
+  "d_numerical": 21,
+  "d_out": 1,
+  "status": "targets_met",
+  "epoch": 35,
+  "val": 0.7546208977744248,
+  "test": 0.7558468502451905,
+  "test_auc": 0.8308149483743208,
+  "best_val": 0.7572614107883817,
+  "best_val_epoch": 29,
+  "n_parameters": 61569,
+  "seconds": 110.9324486100013
+}

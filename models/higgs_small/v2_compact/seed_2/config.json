@@ -1,0 +1,44 @@
+{
+  "seed": 2,
+  "task_type": "binclass",
+  "d_numerical": 28,
+  "d_out": 1,
+  "model_config": {
+    "n_layers": 2,
+    "d_token": 64,
+    "n_heads": 4,
+    "d_ffn_factor": 1.0,
+    "attention_dropout": 0.2,
+    "ffn_dropout": 0.2,
+    "residual_dropout": 0.0,
+    "prenormalization": true,
+    "activation": "reglu",
+    "initialization": "kaiming"
+  },
+  "training_config": {
+    "batch_size": 128,
+    "eval_batch_size": 2048,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "patience": 12
+  },
+  "best_epoch": 42,
+  "validation_accuracy": 0.7338092809790923,
+  "n_parameters": 62465,
+  "dataset_name": "higgs_small",
+  "config_name": "v2_compact",
+  "epoch": 42,
+  "status": "accepted_existing_near_target",
+  "targets_met": false,
+  "val": 0.7338092809790923,
+  "test": 0.731718510963794,
+  "test_auc": 0.80878556,
+  "evaluation_source": "prior reevaluation of this archived bundle on prepared splits; AUC rounded",
+  "targets": {
+    "val": 0.7338092809790923,
+    "test": 0.731769505354411,
+    "test_auc": 0.8087840391424211
+  },
+  "accepted_for_backend": true,
+  "source_bundle": "trained_models_v2_compact_cdc_and_higgs/higgs_small/v2_compact/seed_2"
+}
