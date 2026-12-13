@@ -38,31 +38,6 @@ CLASS_LABELS = {
 
 model_cache = {"path": None, "preprocessor": None, "model": None}
 
-FIELDS = {
-    "Age": {"label": "Age group", "values": range(1, 14)},
-    "Sex": {"label": "Sex (dataset code)", "values": (0, 1)},
-    "BMI": {"label": "Body mass index", "minimum": 12, "maximum": 98},
-    "GenHlth": {"label": "General health", "values": range(1, 6)},
-    "MentHlth": {"label": "Poor mental health days / 30", "minimum": 0, "maximum": 30},
-    "PhysHlth": {"label": "Poor physical health days / 30", "minimum": 0, "maximum": 30},
-    "DiffWalk": {"label": "Difficulty walking", "values": (0, 1)},
-    "HighBP": {"label": "High blood pressure", "values": (0, 1)},
-    "HighChol": {"label": "High cholesterol", "values": (0, 1)},
-    "CholCheck": {"label": "Cholesterol check (5 yr)", "values": (0, 1)},
-    "Stroke": {"label": "History of stroke", "values": (0, 1)},
-    "HeartDiseaseorAttack": {"label": "Heart disease / attack", "values": (0, 1)},
-    "AnyHealthcare": {"label": "Healthcare coverage", "values": (0, 1)},
-    "NoDocbcCost": {"label": "Could not see doctor due to cost", "values": (0, 1)},
-    "Smoker": {"label": "Smoked 100+ cigarettes", "values": (0, 1)},
-    "PhysActivity": {"label": "Physical activity", "values": (0, 1)},
-    "Fruits": {"label": "Fruit daily", "values": (0, 1)},
-    "Veggies": {"label": "Vegetables daily", "values": (0, 1)},
-    "HvyAlcoholConsump": {"label": "Heavy alcohol use", "values": (0, 1)},
-    "Education": {"label": "Education", "values": range(1, 7)},
-    "Income": {"label": "Household income (USD)", "values": range(1, 9)},
-}
-
-
 
 
 def model_files_exist(path):
@@ -128,28 +103,19 @@ def get_available_models():
 
 def prepare_features(values, preprocessor):
 
-    if set(values) != set(FIELDS):
+    if set(values) != set(FEATURE_ORDER):
         raise ValueError("Please provide all 21 features")
 
     row = []
     for name in FEATURE_ORDER:
-        field = FIELDS[name]
-
+        
         try:
             value = float(values[name])
         except (TypeError, ValueError):
-            raise ValueError(f"Enter a valid number for {field['label']}") from None
+            raise ValueError(f"Enter a valid number for {name}") from None
 
         if not math.isfinite(value) or not value.is_integer():
-            raise ValueError(f"Enter ش number for {field['label']}")
-
-        if "values" in field:
-            valid = value in field["values"]
-        else:
-            valid = field["minimum"] <= value <= field["maximum"]
-
-        if not valid:
-            raise ValueError(f"Value is out of range for {field['label']}")
+            raise ValueError(f"Enter ش number for {name}")
 
         row.append(value)
 
