@@ -1,0 +1,53 @@
+{
+  "dataset_name": "cdc",
+  "config_name": "v2_compact",
+  "seed": 1,
+  "epoch": 26,
+  "val": 0.7553753300641267,
+  "test": 0.7535835533760845,
+  "test_auc": 0.829928397944108,
+  "target_sets": {
+    "original": {
+      "val": 0.7548095058468502,
+      "test": 0.7524519049415315,
+      "test_auc": 0.830295493569041
+    },
+    "closest_logged": {
+      "val": 0.7550924179554885,
+      "test": 0.7557525462089777,
+      "test_auc": 0.8300212790601212
+    }
+  },
+  "status": "best_available",
+  "targets_met": false,
+  "rank": [
+    2,
+    0.0003669956249329782,
+    -0.7553753300641267
+  ],
+  "reference_test_used_for_selection": true,
+  "model_config": {
+    "n_layers": 2,
+    "d_token": 64,
+    "n_heads": 4,
+    "d_ffn_factor": 1.0,
+    "attention_dropout": 0.2,
+    "ffn_dropout": 0.2,
+    "residual_dropout": 0.0,
+    "prenormalization": true,
+    "activation": "reglu",
+    "initialization": "kaiming"
+  },
+  "training_config": {
+    "batch_size": 128,
+    "eval_batch_size": 2048,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "patience": 12
+  },
+  "d_numerical": 21,
+  "d_out": 1,
+  "n_parameters": 61569,
+  "accepted_for_backend": true,
+  "source_bundle": "cdc/v2_compact/seed_1/candidates/epoch_026"
+}
