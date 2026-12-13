@@ -149,12 +149,12 @@ def predict_features(model_id, seed, values):
         model_cache["model"] = model
 
     features = prepare_features(values, model_cache["preprocessor"])
-    logits = model_cache["model"].serve(tf.convert_to_tensor(features)).numpy()
+    prediction = model_cache["model"].serve(tf.convert_to_tensor(features)).numpy()
 
-    if logits.size != 1 or not np.isfinite(logits).all():
+    if prediction.size != 1 or not np.isfinite(prediction).all():
         raise ValueError("The model did not return a valid prediction")
 
-    probability = float(tf.math.sigmoid(logits).numpy().reshape(-1)[0])
+    probability = float(tf.math.sigmoid(prediction).numpy().reshape(-1)[0])
     class_id = int(round(probability))
     p0 = 1 - probability
 
