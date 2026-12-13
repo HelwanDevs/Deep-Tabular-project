@@ -77,7 +77,7 @@ def model_files_exist(path):
             return False
 
     variables = path / "saved_model/variables"
-    return bool(list(variables.glob("variables.data-*")))
+    return len(list(variables.glob("variables.data-*"))) > 0
 
 
 def get_available_models():
