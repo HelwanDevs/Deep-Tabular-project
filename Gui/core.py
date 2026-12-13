@@ -63,11 +63,6 @@ FIELDS = {
 }
 
 
-def get_model_path(model_id, seed):
-    path = MODEL_ROOT / model_id / f"seed_{seed}"
-    if not path.is_dir():
-        raise ValueError("Unknown model")
-    return path
 
 
 def model_files_exist(path):
@@ -105,7 +100,7 @@ def get_available_models():
             except ValueError:
                 continue
 
-            path = get_model_path(model_folder.name, seed)
+            path = MODEL_ROOT / model_folder.name / f"seed_{seed}"
             if not model_files_exist(path):
                 continue
 
@@ -172,7 +167,7 @@ def prepare_features(values, preprocessor):
 
 
 def predict_features(model_id, seed, values):
-    path = get_model_path(model_id, seed)
+    path = MODEL_ROOT / model_id / f"seed_{seed}"
     if not model_files_exist(path):
         raise FileNotFoundError(f"Model files are missing: {path}")
 
