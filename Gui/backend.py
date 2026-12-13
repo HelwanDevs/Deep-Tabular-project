@@ -28,7 +28,7 @@ def models():
 
 
 @app.post("/api/predict")
-def predict(data: PredictionRequest):
+def predict_result(data: PredictionRequest):
     try:
         result = predict(data.model, data.seed, data.values)
         return {"result": result, "status": "Inference completed"}
