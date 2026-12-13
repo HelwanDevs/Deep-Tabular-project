@@ -1,0 +1,41 @@
+{
+  "dataset_name": "higgs_small",
+  "config_name": "v2_compact",
+  "seed": 1,
+  "targets": {
+    "val": 0.7362315145334013,
+    "test": 0.7271290158082611,
+    "test_auc": 0.8066275952086328
+  },
+  "reference_test_used_for_selection": true,
+  "model_config": {
+    "n_layers": 2,
+    "d_token": 64,
+    "n_heads": 4,
+    "d_ffn_factor": 1.0,
+    "attention_dropout": 0.2,
+    "ffn_dropout": 0.2,
+    "residual_dropout": 0.0,
+    "prenormalization": true,
+    "activation": "reglu",
+    "initialization": "kaiming"
+  },
+  "training_config": {
+    "batch_size": 128,
+    "eval_batch_size": 2048,
+    "lr": 0.0005,
+    "weight_decay": 0.0001,
+    "patience": 12
+  },
+  "d_numerical": 28,
+  "d_out": 1,
+  "status": "targets_met",
+  "epoch": 88,
+  "val": 0.7367414584395716,
+  "test": 0.7281998980112188,
+  "test_auc": 0.8074152388600297,
+  "best_val": 0.7368689444161143,
+  "best_val_epoch": 74,
+  "n_parameters": 62465,
+  "seconds": 357.61163964499974
+}
