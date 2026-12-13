@@ -82,7 +82,7 @@ def model_files_exist(path):
 
 def get_available_models():
     available = []
-    models_folders = sorted(MODEL_ROOT.iterdir())
+    models_folders = MODEL_ROOT.iterdir()
 
     for model_folder in models_folders:
         if not model_folder.is_dir():
