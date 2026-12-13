@@ -1,0 +1,49 @@
+{
+  "model_name": "Improved FT-Transformer",
+  "dataset_name": "cdc",
+  "seed": 1,
+  "task_type": "binclass",
+  "model_config": {
+    "n_layers": 3,
+    "d_token": 192,
+    "n_heads": 8,
+    "d_ffn_factor": 1.33,
+    "attention_dropout": 0.2,
+    "ffn_dropout": 0.1,
+    "residual_dropout": 0.0,
+    "prenormalization": true,
+    "activation": "reglu",
+    "initialization": "kaiming",
+    "token_bias": true,
+    "numerical_embedding": "periodic",
+    "n_frequencies": 48,
+    "frequency_scale": 0.01
+  },
+  "training_config": {
+    "batch_size": 256,
+    "eval_batch_size": 8192,
+    "lr": 5e-05,
+    "weight_decay": 1e-05,
+    "patience": 24
+  },
+  "best_epoch": 41,
+  "test_accuracy": 0.7480196152395322,
+  "n_features": 21,
+  "feature_index_file": "feature_index.json",
+  "feature_index_csv": "feature_index.csv",
+  "dataset_info_file": "dataset_info.json",
+  "class_labels_file": "class_labels.npy",
+  "preprocessing": {
+    "method": "sklearn QuantileTransformer",
+    "output_distribution": "normal",
+    "n_quantiles": 1000,
+    "subsample": 1000000000,
+    "random_state": 1,
+    "training_noise": 0.001,
+    "preprocessor_file": "preprocessor_quantile_transformer.joblib",
+    "imputation_mean_file": "imputation_mean.npy",
+    "imputation": "training-column nanmean; empty array means no imputation was needed"
+  },
+  "weights_file": "improved_ft_transformer.weights.h5",
+  "note": "Build FTTransformer using model_config and dataset_info.json, build it on an input batch, then load weights_file. Before inference, load the saved imputation_mean.npy (if non-empty) and preprocessor_quantile_transformer.joblib; apply imputation then transformer.transform() in the saved feature_index order."
+}
