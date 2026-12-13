@@ -121,9 +121,9 @@ select,
     overflow-wrap: anywhere
 }
 
-.field>input,
+.field input,
 select,
-.field>.button-group {
+.field .button-group {
     flex: 0 1 148px;
     min-width: 110px
 }
@@ -179,7 +179,7 @@ button:disabled {
     align-items: center
 }
 
-.results>.stat {
+.results .stat {
     flex: 1 1 0
 }
 
@@ -188,7 +188,7 @@ button:disabled {
     gap: 8px
 }
 
-.results>.actions {
+.results .actions {
     flex: 0 0 auto
 }
 
