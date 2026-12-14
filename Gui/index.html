@@ -16,26 +16,21 @@
     </header>
 
     <section class="toolbar" id="toolbar">
-
       <div class="control">
-        <label>Models</label>
-        <button id="load-models">Load models</button>
+        <label>Models : </label>
+
+        <ul>
+          <li>Base Model</li>
+          <li>V2 Compact Model</li>
+        </ul>
       </div>
-
-      <div class="control">
-        <label>Model</label>
-        <select id="model" disabled>
-          <option>Select a model</option>
-        </select>
-      </div>
-
-
-
 
       <div class="control">
         <label>Seed</label>
-        <select id="seed" disabled>
-          <option>—</option>
+        <select id="seed">
+          <option selected>1</option>
+          <option>2</option>
+          <option>3</option>
         </select>
       </div>
 
@@ -99,12 +94,12 @@
 
         <div class="field">
           <label class="field-name" for="MentHlth">Poor mental health days / 30</label>
-          <input  id="MentHlth" name="MentHlth" type="number" min="0" max="30" value="0">
+          <input id="MentHlth" name="MentHlth" type="number" min="0" max="30" value="0">
         </div>
 
         <div class="field">
-          <label class="field-name" for="PhysHlth">Poor physical health days / 30</label><input
-            id="PhysHlth" name="PhysHlth" type="number" min="0" max="30" value="0">
+          <label class="field-name" for="PhysHlth">Poor physical health days / 30</label><input id="PhysHlth"
+            name="PhysHlth" type="number" min="0" max="30" value="0">
         </div>
 
         <div class="field">
@@ -166,7 +161,7 @@
           <span class="field-name">Heart disease / attack</span>
           <div class="button-group">
             <input type="hidden" name="HeartDiseaseorAttack" value="0">
-            <button type="button"value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="0" class="selected" aria-pressed="true">No</button>
             <button type="button" value="1" aria-pressed="false">Yes</button>
           </div>
         </div>
@@ -175,11 +170,11 @@
           <span class="field-name">Healthcare coverage</span>
           <div class="button-group">
             <input type="hidden" name="AnyHealthcare" value="1">
-            <button type="button" value="0"  aria-pressed="false">No</button>
+            <button type="button" value="0" aria-pressed="false">No</button>
             <button type="button" value="1" class="selected" aria-pressed="true">Yes</button>
           </div>
         </div>
-        
+
         <div class="field">
           <span class="field-name">Could not see doctor due to cost</span>
           <div class="button-group">
@@ -188,7 +183,7 @@
             <button type="button" value="1" aria-pressed="false">Yes</button>
           </div>
         </div>
-      
+
       </section>
 
 
@@ -198,10 +193,8 @@
           <span class="field-name">Smoked 100+ cigarettes</span>
           <div class="button-group">
             <input type="hidden" name="Smoker" value="0">
-            <button type="button" value="0"
-              class="selected" aria-pressed="true">No</button>
-            <button type="button" value="1"
-              aria-pressed="false">Yes</button>
+            <button type="button" value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1" aria-pressed="false">Yes</button>
           </div>
         </div>
 
@@ -209,45 +202,37 @@
           <span class="field-name">Physical activity</span>
           <div class="button-group">
             <input type="hidden" name="PhysActivity" value="1">
-            <button type="button" value="0"
-              aria-pressed="false">No</button>
-            <button type="button" value="1" class="selected"
-              aria-pressed="true">Yes</button>
+            <button type="button" value="0" aria-pressed="false">No</button>
+            <button type="button" value="1" class="selected" aria-pressed="true">Yes</button>
           </div>
         </div>
-        
+
         <div class="field">
           <span class="field-name">Fruit daily</span>
           <div class="button-group">
             <input type="hidden" name="Fruits" value="1">
-            <button type="button" value="0"
-              aria-pressed="false">No</button>
-            <button type="button" value="1" class="selected"
-              aria-pressed="true">Yes</button>
+            <button type="button" value="0" aria-pressed="false">No</button>
+            <button type="button" value="1" class="selected" aria-pressed="true">Yes</button>
           </div>
         </div>
-        
+
         <div class="field"><span class="field-name">Vegetables daily</span>
           <div class="button-group">
             <input type="hidden" name="Veggies" value="1">
-            <button type="button" value="0"
-              aria-pressed="false">No</button>
-            <button type="button" value="1" class="selected"
-              aria-pressed="true">Yes</button>
+            <button type="button" value="0" aria-pressed="false">No</button>
+            <button type="button" value="1" class="selected" aria-pressed="true">Yes</button>
           </div>
         </div>
-        
+
         <div class="field">
           <span class="field-name">Heavy alcohol use</span>
           <div class="button-group">
             <input type="hidden" name="HvyAlcoholConsump" value="0">
-            <button type="button"
-              value="0" class="selected" aria-pressed="true">No</button>
-            <button type="button" value="1"
-              aria-pressed="false">Yes</button>
-            </div>
+            <button type="button" value="0" class="selected" aria-pressed="true">No</button>
+            <button type="button" value="1" aria-pressed="false">Yes</button>
+          </div>
         </div>
-        
+
         <div class="field">
           <label class="field-name" for="Education">Education</label>
           <select id="Education" name="Education">
@@ -280,22 +265,42 @@
     </form>
 
     <section class="results">
+      <div class="results-container">
+        <p>Base Results</p>
+        <div class="stat-container">
+          <div class="stat">
+            <span>Predicted class</span>
+            <strong id="base-result-label">—</strong>
+          </div>
 
-      <div class="stat">
-        <span>Predicted class</span>
-        <strong id="result-label">—</strong>
+          <div class="stat">
+            <span>Probability</span>
+            <strong id="base-result-probability">—</strong>
+          </div>
+        </div>
       </div>
 
-      <div class="stat">
-        <span>Probability</span>
-        <strong id="result-probability">—</strong>
+
+      <div class="results-container">
+        <p>V2 Compact Results</p>
+        <div class="stat-container">
+          <div class="stat">
+            <span>Predicted class</span>
+            <strong id="v2_compact-result-label">—</strong>
+          </div>
+
+          <div class="stat">
+            <span>Probability</span>
+            <strong id="v2_compact-result-probability">—</strong>
+          </div>
+        </div>
       </div>
 
       <div class="actions">
         <button id="reset" type="button">Reset</button>
-        <button class="primary" id="predict" type="button" disabled>Run prediction</button>
+        <button class="primary" id="predict" type="button">Run prediction</button>
       </div>
-      
+
     </section>
 
     <p id="status" role="status">Ready</p>
